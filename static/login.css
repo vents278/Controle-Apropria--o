@@ -1,0 +1,158 @@
+:root {
+  color-scheme: light;
+  --marfim: #f7f5ee;
+  --petroleo: #153b38;
+  --texto: #202d2b;
+  --texto-suave: #52615d;
+  --borda: #a7b0ab;
+  --dourado: #e2bb7c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--marfim);
+  color: var(--texto);
+  font-family: system-ui, sans-serif;
+}
+
+.login-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.brand-panel {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: end;
+  overflow: hidden;
+  padding: clamp(2rem, 6vw, 6rem);
+  background: var(--petroleo);
+  color: var(--marfim);
+}
+
+.staff {
+  position: absolute;
+  z-index: -1;
+  top: 25%;
+  left: -10%;
+  width: 120%;
+  height: 6rem;
+  transform: rotate(-12deg);
+  background: repeating-linear-gradient(
+    to bottom,
+    #e2bb7c66 0 1px,
+    transparent 1px 1.25rem
+  );
+}
+
+.brand-name {
+  margin: 0;
+  font: 400 clamp(3rem, 6vw, 6rem) / 0.95 Georgia, serif;
+  letter-spacing: -0.06em;
+}
+
+.brand-name span {
+  color: var(--dourado);
+}
+
+.login-panel {
+  display: grid;
+  place-items: center;
+  padding: clamp(1.5rem, 6vw, 5rem);
+}
+
+.login-content {
+  width: min(100%, 25rem);
+}
+
+h1 {
+  margin: 0;
+  font: 400 clamp(2.25rem, 4vw, 3.5rem) / 1.05 Georgia, serif;
+  letter-spacing: -0.045em;
+}
+
+.login-content p {
+  color: var(--texto-suave);
+}
+
+form {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 2rem;
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+input,
+button {
+  width: 100%;
+  min-height: 3rem;
+  border-radius: 0.5rem;
+  font: inherit;
+}
+
+input {
+  margin-bottom: 0.65rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--borda);
+  background: #fff;
+  color: var(--texto);
+}
+
+button {
+  border: 0;
+  background: var(--petroleo);
+  color: #fff;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #23534e;
+}
+
+:focus-visible {
+  outline: 3px solid #826132;
+  outline-offset: 3px;
+}
+
+#login-status:empty {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .login-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .brand-panel {
+    min-height: 10rem;
+    padding: 1.75rem;
+  }
+
+  .staff {
+    top: 18%;
+    left: 45%;
+    width: 65%;
+  }
+
+  .brand-name {
+    font-size: 2.75rem;
+  }
+
+  .login-panel {
+    align-items: start;
+    padding-top: 2.5rem;
+  }
+}

@@ -2,64 +2,45 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login - ERP Gestão</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar | Escola de Música</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
 </head>
-<body class="login-body">
+<body>
+  <main class="login-layout">
+    <header class="brand-panel">
+      <div class="staff" aria-hidden="true"></div>
+      <p class="brand-name">Escola de<br>Música<span>.</span></p>
+    </header>
 
-  <div class="login-card">
-    <div class="login-header">
-      <h2>ERP Gestão</h2>
-      <p>Apropriação & Presença</p>
-    </div>
+    <section class="login-panel" aria-labelledby="login-title">
+      <div class="login-content">
+        <h1 id="login-title">Acesso à gestão</h1>
+        <p>Entre com sua conta da escola.</p>
 
-    <form id="formLogin" onsubmit="realizarLogin(event)">
-      <div class="form-group">
-        <label>E-mail Corporativo:</label>
-        <input type="email" id="loginEmail" placeholder="seu.email@empresa.com" required autofocus>
+        <form id="login-form">
+          <label for="usuario">Usuário</label>
+          <input id="usuario" name="usuario" autocomplete="username" required>
+
+          <label for="senha">Senha</label>
+          <input id="senha" name="senha" type="password"
+                 autocomplete="current-password" required>
+
+          <button type="submit">Entrar</button>
+          <p id="login-status" role="status"></p>
+        </form>
       </div>
-
-      <div class="form-group">
-        <label>Senha:</label>
-        <input type="password" id="loginSenha" placeholder="••••••••" required>
-      </div>
-
-      <div id="loginErro" class="error-alert" style="display: none;"></div>
-
-      <button type="submit" class="btn-primary full-width" style="margin-top: 10px;">Entrar no Sistema</button>
-    </form>
-  </div>
+    </section>
+  </main>
 
   <script>
-    async function realizarLogin(e) {
-      e.preventDefault();
-      const erroDiv = document.getElementById("loginErro");
-      erroDiv.style.display = "none";
+    const formulario = document.querySelector("#login-form");
+    const status = document.querySelector("#login-status");
 
-      const email = document.getElementById("loginEmail").value;
-      const senha = document.getElementById("loginSenha").value;
-
-      try {
-        const res = await fetch("/api/login", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, senha })
-        });
-
-        const data = await res.json();
-
-        if (res.ok) {
-          window.location.href = "/";
-        } else {
-          erroDiv.innerText = data.erro || "Falha na autenticação.";
-          erroDiv.style.display = "block";
-        }
-      } catch (err) {
-        erroDiv.innerText = "Erro ao conectar ao servidor.";
-        erroDiv.style.display = "block";
-      }
-    }
+    formulario.addEventListener("submit", (evento) => {
+      evento.preventDefault();
+      status.textContent = "A autenticação será conectada na próxima etapa.";
+    });
   </script>
 </body>
 </html>
