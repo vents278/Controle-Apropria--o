@@ -18,7 +18,7 @@
         <h1 id="login-title">Acesso à gestão</h1>
         <p>Entre com sua conta da escola.</p>
 
-        <form id="login-form">
+        <form id="login-form" data-endpoint="{{ url_for('escola_login') }}">
           <label for="usuario">Usuário</label>
           <input id="usuario" name="usuario" autocomplete="username" required>
 
@@ -33,14 +33,6 @@
     </section>
   </main>
 
-  <script>
-    const formulario = document.querySelector("#login-form");
-    const status = document.querySelector("#login-status");
-
-    formulario.addEventListener("submit", (evento) => {
-      evento.preventDefault();
-      status.textContent = "A autenticação será conectada na próxima etapa.";
-    });
-  </script>
+  <script src="{{ url_for('static', filename='escola-auth.js') }}" defer></script>
 </body>
 </html>

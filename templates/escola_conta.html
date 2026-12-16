@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minha conta | Escola de Música</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+  <script src="{{ url_for('static', filename='escola-auth.js') }}" defer></script>
+</head>
+<body>
+  <main class="login-panel">
+    <section class="login-content" aria-labelledby="conta-titulo">
+      <h1 id="conta-titulo">Minha conta</h1>
+      <p>Admin · Escola de Música</p>
+
+      <form data-endpoint="{{ url_for('escola_alterar_senha') }}">
+        <label for="senha-atual">Senha atual</label>
+        <input id="senha-atual" name="senha_atual" type="password"
+               autocomplete="current-password" required>
+
+        <label for="nova-senha">Nova senha</label>
+        <input id="nova-senha" name="nova_senha" type="password"
+               autocomplete="new-password" minlength="12" required>
+
+        <label for="confirmacao">Confirme a nova senha</label>
+        <input id="confirmacao" name="confirmacao" type="password"
+               autocomplete="new-password" minlength="12" required>
+
+        <button type="submit">Alterar senha</button>
+        <p role="status"></p>
+      </form>
+
+      <form data-endpoint="{{ url_for('escola_sair') }}">
+        <button type="submit">Sair</button>
+        <p role="status"></p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

@@ -126,7 +126,7 @@ button:hover {
   outline-offset: 3px;
 }
 
-#login-status:empty {
+[role="status"]:empty {
   display: none;
 }
 
